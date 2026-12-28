@@ -108,7 +108,7 @@ class Model extends Cat {
     const m = Math.max(Math.abs(this.th) - 0.3, 0);
     k.away = k.away ? m > 1.55 : m > 1.82;
     k.aw = k.aw == null ? +k.away : k.aw + clamp(+k.away - k.aw, -0.09, 0.09);
-    this.aw = k.aw;
+    this.aw = this.mode === 'net' ? was.aw : k.aw; // over his shoulder he does show his face
     this.fm = k.fm;
     this.paint();
     k.fm = this.fm;
