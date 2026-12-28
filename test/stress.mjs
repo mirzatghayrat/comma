@@ -317,12 +317,14 @@ const [page, secs, ...seeds] = process.argv.slice(2);
             !['held', 'hunt', 'dropped', 'gone', 'arrive'].includes(L.name)
           )
             bad.push('OUT ' + L.name + ' ' + (L.x | 0) + ' ' + (L.y | 0));
+          // 'long': stretched from one window to the next, he is handed over to the far one. his mark moves, his body does not
+          const NOJ = ['arrive', 'door', 'melt', 'hide', 'basket', 'icons', 'behind', 'gift', 'long'];
           const J = Math.hypot(L.x - was2[0], L.y - L.h - was2[1]) / L.U;
           if (
             n > 5 &&
             !L.off &&
             J > maxj &&
-            !['arrive', 'door', 'melt', 'hide', 'basket', 'icons', 'behind', 'gift'].includes(L.name) &&
+            !NOJ.includes(L.name) &&
             cat.mode !== 'held' &&
             !L.hurry
           ) {
@@ -334,7 +336,7 @@ const [page, secs, ...seeds] = process.argv.slice(2);
             J > 1.2 &&
             n > 5 &&
             !L.off &&
-            !['arrive', 'door', 'melt', 'hide', 'basket', 'icons', 'behind', 'gift'].includes(L.name) &&
+            !NOJ.includes(L.name) &&
             cat.mode !== 'held' &&
             !L.hurry
           )

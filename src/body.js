@@ -342,8 +342,10 @@ class Cat {
         if (!this.way) this.way = Math.sign(e) * (Math.cos(this.th + e / 2) < -0.2 ? -1 : 1);
         if (Math.sign(e) !== this.way) e += 2 * PI * this.way;
       } else this.way = 0;
-      const mx = lerp(3.7, 6.4, this.run);
-      om = clamp(e * 5.2, -mx, mx);
+      // stalking he turns slowly, so as not to be noticed
+      const lo = this.mode === 'move' ? Math.max(this.low, this.lowTo) : 0,
+        mx = lerp(3.7, 6.4, this.run) * (1 - 0.6 * lo);
+      om = clamp(e * lerp(5.2, 3.2, lo), -mx, mx);
       want *= clamp(Q(e) * 1.35 - 0.15, 0.1, 1);
       this.lead = lerp(this.lead || 0, clamp(e, -1.25, 1.25), Math.min(1, dt * 9));
     } else this.lead = lerp(this.lead || 0, 0, Math.min(1, dt * 6));
@@ -747,6 +749,13 @@ class Cat {
       if (!P.sleepy) P.lid = 1;
       if (this.keen) P.pup = lerp(P.pup, 0.84, this.keen);
     }
+    // stalking: head and back are one line and stay so. What is up there he follows with his eyes alone
+    {
+      const k = this.mode === 'pounce' ? 1 - ease(this.t, 0.72, 0.82) : this.mode === 'move' ? this.low : 0,
+        q = clamp(pit, -0.3, 0.05);
+      this.up = ey ? k * (pit - q) : 0;
+      pit = lerp(pit, q, k);
+    }
     // seen from behind, sitting: the head a little down, so that both ears stand up against the light
     if (this.mode === 'sit' && this.aw > 0.01) {
       const k = this.aw * smooth((-Q(this.th + yaw) - 0.1) / 0.5);
@@ -800,7 +809,8 @@ class Cat {
     }
     // keep his face where it can be seen, unless he is really walking away
     if (!P.barrel) {
-      const aw = wrap(this.th + yaw),
+      // in a turn the head goes first, or it would be left behind the shoulder
+      const aw = wrap(this.th + yaw + clamp(this.om * 0.13, -0.7, 0.7) * (this.mode === 'move' ? 1 : 0)),
         m = Math.abs(aw),
         pull = 1 - smooth((m - 1.95) / 0.6);
       if (m > 1.12) yaw = clamp(yaw + Math.sign(aw) * (1.12 - m) * pull, -1.15, 1.15);
@@ -822,7 +832,7 @@ class Cat {
     {
       const m = this.feel(dt, P);
       if (!this.barrel_ && !P.barrel) {
-        roll += m.roll * (this.sd || 1);
+        roll += m.roll * (this.sd || 1) * (1 - (this.mode === 'move' ? this.low : 0) * 0.85);
         P.H[1] += m.rise;
       }
       P.pup = lerp(P.pup, m.pup, m.w);
@@ -1064,7 +1074,7 @@ class Cat {
       const gt =
         P.gaze ||
         (ey
-          ? [clamp(wrap(Math.atan2(ey[0] - this.pos[0], ey[1] - this.pos[1]) - this.th - X[15]) * 1.4, -1, 1) * -1, -0.3]
+          ? [clamp(wrap(Math.atan2(ey[0] - this.pos[0], ey[1] - this.pos[1]) - this.th - X[15]) * 1.4, -1, 1) * -1, clamp(-0.3 + (this.up || 0) * 2.4, -1, 0.8)]
           : [clamp((yaw - X[15]) * 2.2, -1, 1) * -1, clamp((pit - X[16]) * 2, -1, 1)]);
       this.gz = V(this.gz || [0, 0], gt, 1 - Math.exp(-dt * 22));
     }
