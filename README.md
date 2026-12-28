@@ -2,7 +2,9 @@
 
 Arslan's cat. A small black cat who lives on your Mac desktop.
 
-![The cat walks, sits and listens, stalks something, and rolls over for a hand](media/comma.gif)
+![He sits and watches the pointer, stalks it, pounces, misses and runs off](media/comma.webp)
+
+**[Download for Mac](https://github.com/mirzatghayrat/comma/releases/latest)** · macOS 11 or later, Apple silicon and Intel, under 1 MB
 
 Nothing here is a recording. He is drawn afresh in every frame, from a skeleton of a few dozen numbers, so he can stop half way through anything, look round at you, and think better of it.
 
@@ -11,18 +13,55 @@ Nothing here is a recording. He is drawn afresh in every frame, from a skeleton 
 - **He keeps to the edges.** Anything he brings along appears in a corner of the screen, never over what you are doing. When you have been working for a long time without a break, he comes and says so.
 - **Three coats:** black, ink with gold, gold with ink.
 
-## Build and run
+<table>
+<tr>
+<td width="33%"><img src="media/stretch.webp" alt="A stretch, front and then back"><br>A stretch, front and then back</td>
+<td width="33%"><img src="media/wash.webp" alt="A wash"><br>A wash</td>
+<td width="33%"><img src="media/belly.webp" alt="Down on his side, and over"><br>Down on his side, and over</td>
+</tr>
+<tr>
+<td width="33%"><img src="media/hunt.webp" alt="The hunt"><br>The hunt</td>
+<td width="33%"><img src="media/jump.webp" alt="Up on a window, and down"><br>Up on a window, and down</td>
+<td width="33%"><img src="media/hang.webp" alt="Picked up"><br>Picked up</td>
+</tr>
+</table>
 
-You need a Mac with macOS 11 or later and the Xcode command line tools (`xcode-select --install`).
+## Install
 
-```bash
-git clone https://github.com/mirzatghayrat/comma.git
-cd comma
-./build.sh
-open build/Comma.app
-```
+Open the [disk image](https://github.com/mirzatghayrat/comma/releases/latest), drag Comma to Applications and open it. He walks in from the side. The cat in the menu bar has the switch, the coats and Quit.
 
-He walks in from the side. The cat in the menu bar has the switch, the coats and Quit. There is no ready-made download yet.
+The app is signed but not yet notarized by Apple, so macOS stops it the first time. Open it once, close the warning, then go to System Settings › Privacy & Security and choose **Open Anyway**. After that he opens like any other app.
+
+## How he learned to move
+
+There is no motion capture in him, and no drawn frames. His gallop comes from a strip of photographs that Eadweard Muybridge took in 1887, of a cat running past a row of cameras.
+
+![Left: the photographs. Middle: four points read off each of them. Right: the cat](media/from-photographs.webp)
+
+1. **Read the photographs.** In each of the thirteen that make up one stride: where is the hip, the middle of the back, the shoulder, the head? That is 104 numbers. They are the table `STRIDE` in [`src/body.js`](src/body.js).
+2. **Join them up.** A smooth curve runs through the thirteen poses and closes on itself, so he can gallop at any speed and be stopped at any point of the stride.
+3. **Put a body on it.** The back is one curve through those points and each leg is another, down to a paw that stays where it was put until it lifts again.
+4. **Give it weight.** Everything is on springs. The tail and the ears arrive late, the chest sinks when he lands, and he leans back to stop.
+
+![Seven moments of one stride: the photograph with its points, the points alone, the cat](media/stride.webp)
+
+The poses for lying, washing, stretching and the rest are written by hand as functions of time, and go through the same springs.
+
+### Before and now
+
+The same orders, given to an early version and to this one.
+
+**Running and stopping.** He used to run like a stiff tube. Now he gathers, pushes off and is stretched out in the air.
+
+![Running, before and now](media/then-now-run.webp)
+
+**Jumping.** He crouches first, leaves the ground with straight hind legs, and lands on his front paws.
+
+![Jumping, before and now](media/then-now-jump.webp)
+
+**Lying down and rolling over.** He used to lie on his back in a heap, legs folded into the body. Now he settles on his side, stretches, and rolls over with his paws in the air.
+
+![Rolling over, before and now](media/then-now-roll.webp)
 
 ## What he can see
 
@@ -41,6 +80,19 @@ To know which desktop is in front he asks a private macOS framework (SkyLight), 
 | `build.sh` | puts the scripts into one page and the page into an app |
 
 The scripts have no dependencies and share one scope; `build.sh` lists them in order, and each file builds on the ones before it.
+
+### Build it yourself
+
+You need the Xcode command line tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/mirzatghayrat/comma.git
+cd comma
+./build.sh
+open build/Comma.app
+```
+
+`release.sh` makes the disk image.
 
 ### Test
 
@@ -63,4 +115,4 @@ Start `Comma.app/Contents/MacOS/Comma --embedded` and there is no menu-bar item.
 
 ## License
 
-[Apache 2.0](LICENSE)
+[Apache 2.0](LICENSE). The photographs are from Eadweard Muybridge, *Animal Locomotion*, 1887, and are in the public domain; the scan is from the [Wellcome Collection](https://iiif.wellcomecollection.org/image/V0048771/full/1400,/0/default.jpg).

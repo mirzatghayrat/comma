@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the cat into a Mac app:  ./build.sh [out_dir]   (default: build)
-# Needs the Xcode command line tools. BUNDLE_ID and VERSION can be set from outside; signing is ad hoc unless
+# Needs the Xcode command line tools. BUNDLE_ID, VERSION and ARCHS ("arm64 x86_64" for both) can be set from outside; signing is ad hoc unless
 # SIGN_IDENTITY names a Developer ID, which also turns on the hardened runtime and a timestamp.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -17,7 +17,13 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$HERE/mac/comma.icns" "$APP/Contents/Resources/"
 sed -e "s/__ID__/${BUNDLE_ID:-io.github.mirzatghayrat.comma}/" -e "s/__VERSION__/${VERSION:-1.0.0}/g" "$HERE/mac/Info.plist" > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" > /dev/null
-swiftc -O -target "$(uname -m)-apple-macosx11.0" -o "$APP/Contents/MacOS/Comma" "$HERE/mac/main.swift"
+PARTS=()
+for arch in ${ARCHS:-$(uname -m)}; do
+  swiftc -O -target "$arch-apple-macosx11.0" -o "$OUT/Comma-$arch" "$HERE/mac/main.swift"
+  PARTS+=("$OUT/Comma-$arch")
+done
+lipo -create "${PARTS[@]}" -output "$APP/Contents/MacOS/Comma"
+rm "${PARTS[@]}"
 if [ -n "${SIGN_IDENTITY:-}" ]; then
   codesign --force --sign "$SIGN_IDENTITY" --timestamp --options runtime "$APP"
 else
