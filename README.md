@@ -8,6 +8,10 @@ Arslan's cat. A small black cat who lives on your Mac desktop.
 
 Nothing here is a recording. He is drawn afresh in every frame, from a skeleton of a few dozen numbers, so he can stop half way through anything, look round at you, and think better of it.
 
+![The same instant from eight sides: he walks, trots, gallops and slows down again, and now and then his bones are shown](media/angles.webp)
+
+One cat, eight cameras, the same instant in all of them. Blue is the skeleton he is drawn from.
+
 - **He has his own day.** Long sleep at noon and in the small hours, wild at dusk. He washes, stretches, stares at nothing, hunts, gets the zoomies, and sits on the top edge of your windows.
 - **He notices you.** The ears hear first, one at a time, also in his sleep. Come near with the pointer while he lies there and he may look, show his belly, or not bother. Tap his head and he may answer. Pick him up and he hangs from your hand.
 - **He keeps to the edges.** Anything he brings along appears in a corner of the screen, never over what you are doing. When you have been working for a long time without a break, he comes and says so.

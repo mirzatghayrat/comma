@@ -119,6 +119,7 @@ const STRIDE = (() => {
     A = K.map((_, k) => row(k)),
     mean = A[0].map((_, j) => A.reduce((s, r) => s + r[j], 0) / n);
   return {
+    read: K,
     mean: mean.map((v, j) => (j % 2 ? v + UP : v)),
     at(ph) {
       const u = (((ph % 1) + 1) % 1) * n,
@@ -1161,7 +1162,7 @@ class Cat {
             d = Math.max((1 - p) / this.freq, i < 2 ? 0.17 * this.run : 0.13 * this.run);
             h = lerp(lerp(lerp(i < 2 ? 0.07 : 0.054, 0.044, this.low), i < 2 ? 0.086 : 0.07, tr_), i < 2 ? 0.118 : 0.092, this.run);
           } else if (
-            err[i] > lerp(lerp(0.24, 0.15, smooth((Math.abs(this.om) - 1) / 1.5) * (1 - smooth(this.sp - 0.4))), 0.42, this.run) &&
+            err[i] > lerp(lerp(0.24, 0.15, smooth((Math.abs(this.om) - 1) / 1.5) * (1 - smooth(this.sp - 0.4))), 0.42, this.run) + 0.07 * tr_ * (1 - this.run) &&
             busy < 3
           ) {
             go = 1;
