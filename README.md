@@ -6,7 +6,7 @@ Arslan's cat. A small black cat who lives on your Mac desktop.
 
 One cat, eight cameras, the same instant in all of them. Blue is the skeleton he is drawn from.
 
-**[See him move, and meet Arslan](https://mirzatghayrat.github.io/comma/)**
+**[See him move, and meet Arslan](https://aralem.dev/comma/)**
 
 **[Download for Mac](https://github.com/mirzatghayrat/comma/releases/latest)** · macOS 11 or later, Apple silicon and Intel, under 1 MB
 
@@ -82,7 +82,7 @@ To know which desktop is in front he asks a private macOS framework (SkyLight), 
 | `src/life.js` and the rest of `src/` | what he does and why, each behaviour a small generator function |
 | `mac/main.swift` | a clear window over the desktop, screens and desktops, the menu |
 | `build.sh` | puts the scripts into one page and the page into an app |
-| `site/` | the web page; `site/build.sh` puts it together, and every push to `main` publishes it |
+| `site/` | the web page; `site/build.sh` puts it together to look at here, and [aralem.dev/comma](https://aralem.dev/comma/) serves it |
 
 The scripts have no dependencies and share one scope; `build.sh` lists them in order, and each file builds on the ones before it.
 
