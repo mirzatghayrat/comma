@@ -6,7 +6,7 @@ Arslan's cat. A small black cat who lives on your Mac desktop.
 
 One cat, eight cameras, the same instant in all of them. Blue is the skeleton he is drawn from.
 
-**[See him move, and meet Arslan](https://mirzatghayrat.github.io/comma/)**
+**[See him move, and meet Arslan](https://aralem.dev/comma/)**
 
 **[Download for Mac](https://github.com/mirzatghayrat/comma/releases/latest)** · macOS 11 or later, Apple silicon and Intel, under 1 MB
 
