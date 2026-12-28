@@ -30,7 +30,7 @@ Nothing here is a recording. He is drawn afresh in every frame, from a skeleton 
 
 Open the [disk image](https://github.com/mirzatghayrat/comma/releases/latest), drag Comma to Applications and open it. He walks in from the side. The cat in the menu bar has the switch, the coats and Quit.
 
-The app is signed but not yet notarized by Apple, so macOS stops it the first time. Open it once, close the warning, then go to System Settings › Privacy & Security and choose **Open Anyway**. After that he opens like any other app.
+The app is signed and notarized by Apple. The first time, macOS asks whether to open something from the internet: choose Open.
 
 ## How he learned to move
 
