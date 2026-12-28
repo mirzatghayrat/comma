@@ -1,0 +1,18 @@
+{
+  "name": "comma",
+  "private": true,
+  "description": "Arslan's cat: a small black cat who lives on the Mac desktop",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh",
+    "test": "node test/stress.mjs build/Comma.app/Contents/Resources/desk.html 300 1 2 3 4"
+  },
+  "prettier": {
+    "printWidth": 150,
+    "singleQuote": true
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
