@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "./build.sh",
-    "test": "node test/stress.mjs build/Comma.app/Contents/Resources/desk.html 300 1 2 3 4"
+    "test": "node test/rest.mjs build/Comma.app/Contents/Resources/desk.html && node test/stress.mjs build/Comma.app/Contents/Resources/desk.html 300 1 2 3 4"
   },
   "prettier": {
     "printWidth": 150,
