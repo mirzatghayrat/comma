@@ -69,7 +69,7 @@ The same orders, given to an early version and to this one.
 
 ## What he can see
 
-He reads four things: where the pointer is, where windows are and how big they are, how long ago a key or the mouse was last used, and which desktop is in front. He never reads what a window is called or what is in it, or which key it was. He asks for no permissions, has no network code, and writes only his own settings.
+He reads where the pointer is and whether its button is down, where windows are and how big they are, how long ago a key or the mouse was last used, which desktop is in front, and whether the Mac is in light or dark mode. He never reads what a window is called or what is in it, or which key it was. He asks for no permissions, has no network code, and writes only his own settings.
 
 To know which desktop is in front he asks a private macOS framework (SkyLight), and to draw at the full rate of your screen he turns off a private WebKit setting. If either is missing he does without it.
 
@@ -116,8 +116,8 @@ Start `Comma.app/Contents/MacOS/Comma --embedded` and there is no menu-bar item.
 {"on": true, "coat": "icon", "note": "You've been at it for {m} min"}
 ```
 
-`coat` is `icon`, `ink` or `gold`. `"on": false` walks him off the screen, and then he quits. When stdin closes he quits at once.
+`coat` is `icon`, `ink` or `gold`. `"on": false` walks him off the screen, and then he quits. When stdin closes he quits at once. If he ends with an error, his page had stopped answering or could no longer draw: start him again.
 
 ## License
 
-The code is under [Apache 2.0](LICENSE). The photographs and films of Arslan in `site/arslan` are not: they are private pictures, shown here with all rights reserved. The fonts in `site/fonts` are under the [SIL Open Font License](site/fonts/OFL.txt). The photographs of a running cat are from Eadweard Muybridge, *Animal Locomotion*, 1887, and are in the public domain; the scan is from the [Wellcome Collection](https://iiif.wellcomecollection.org/image/V0048771/full/1400,/0/default.jpg).
+The code is under [Apache 2.0](LICENSE). Two small functions in `src/shader.js` are by [Inigo Quilez](https://iquilezles.org/articles/) under the MIT License; the notice is at the top of that file. The photographs and films of Arslan in `site/arslan` are not: they are private pictures, shown here with all rights reserved. The fonts in `site/fonts` are under the [SIL Open Font License](site/fonts/OFL.txt). The photographs of a running cat are from Eadweard Muybridge, *Animal Locomotion*, 1887, and are in the public domain; the scan is from the [Wellcome Collection](https://iiif.wellcomecollection.org/image/V0048771/full/1400,/0/default.jpg).

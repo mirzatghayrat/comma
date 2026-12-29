@@ -1,6 +1,6 @@
 #!/bin/bash
 # Build the cat into a Mac app:  ./build.sh [out_dir]   (default: build)
-# Needs the Xcode command line tools. BUNDLE_ID, VERSION and ARCHS ("arm64 x86_64" for both) can be set from outside; signing is ad hoc unless
+# Needs the Xcode command line tools. BUNDLE_ID, BUNDLE_NAME, VERSION and ARCHS ("arm64 x86_64" for both) can be set from outside; signing is ad hoc unless
 # SIGN_IDENTITY names a Developer ID, which also turns on the hardened runtime and a timestamp.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -15,7 +15,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
   sed '1,/^\/\*CODE\*\/$/d' "$HERE/mac/desk.html"
 } > "$APP/Contents/Resources/desk.html"
 cp "$HERE/mac/comma.icns" "$APP/Contents/Resources/"
-sed -e "s/__ID__/${BUNDLE_ID:-io.github.mirzatghayrat.comma}/" -e "s/__VERSION__/${VERSION:-1.0.0}/g" "$HERE/mac/Info.plist" > "$APP/Contents/Info.plist"
+sed -e "s/__ID__/${BUNDLE_ID:-io.github.mirzatghayrat.comma}/" -e "s/__NAME__/${BUNDLE_NAME:-Comma}/" -e "s/__VERSION__/${VERSION:-1.0.0}/g" "$HERE/mac/Info.plist" > "$APP/Contents/Info.plist"
 plutil -lint "$APP/Contents/Info.plist" > /dev/null
 PARTS=()
 for arch in ${ARCHS:-$(uname -m)}; do
